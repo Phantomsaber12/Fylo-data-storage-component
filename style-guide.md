@@ -13,27 +13,24 @@ The designs were created to the following widths:
 
 ### Primary
 
-Gold 500: hsl(31, 77%, 52%)
-Cyan 800: hsl(184, 100%, 22%)
-Green 950: hsl(179, 100%, 13%)
+- Gradient: hsl(6, 100%, 80%) to hsl(335, 100%, 65%)
 
 ### Neutral
 
-Transparent white (paragraphs): hsla(0, 0%, 100%, 0.75)
-Gray 100 (background, headings, buttons): hsl(0, 0%, 95%)
+- Blue 200: hsl(243, 100%, 93%)
+- Grayish Blue: hsl(229, 7%, 55%)
+- Blue 850: hsl(228, 56%, 26%)
+- Blue 950: hsl(229, 57%, 11%)
 
 ## Typography
 
 ### Body Copy
 
-- Font size: 15px
+- Font size: 14px
 
 ### Font
 
-- Family: [Lexend Deca](https://fonts.google.com/specimen/Lexend+Deca)
-- Weights: 400
-
-- Family: [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display)
-- Weights: 700
+- Family: [Raleway](https://fonts.google.com/specimen/Raleway)
+- Weights: 400, 700
 
 > 💎 [Upgrade to Pro](https://www.frontendmentor.io/pro?ref=style-guide) for design file access to see all design details and get hands-on experience using a professional workflow with tools like Figma.

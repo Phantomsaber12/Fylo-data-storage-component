@@ -1,0 +1,312 @@
+:root {
+  /* === COLORS === */
+  --clr-gradient-start: hsl(6, 100%, 80%);
+  --clr-gradient-end: hsl(335, 100%, 65%);
+  --clr-bg-card: hsl(228, 56%, 26%);
+  --clr-bg-main: hsl(229, 57%, 11%);
+  --clr-text-primary: hsl(243, 100%, 93%);
+  --clr-text-secondary: hsl(229, 7%, 55%);
+  --clr-white: hsl(0, 0%, 100%);
+
+  /* === TYPOGRAPHY === */
+  --font-family-base: 'Raleway', sans-serif;
+
+  /* Font Sizes */
+  --fs-body: 0.875rem;       /* 14px */
+  --fs-label: 0.75rem;        /* 12px */
+  --fs-dialog: 2.5rem;        /* 40px */
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  /* === SPACING === */
+  --spacing-100: 0.5rem;      /* 8px */
+  --spacing-200: 1rem;        /* 16px */
+  --spacing-300: 1.5rem;      /* 24px */
+  --spacing-400: 2rem;        /* 32px */
+  --spacing-500: 2.5rem;      /* 40px */
+  --spacing-600: 3rem;        /* 48px */
+
+  /* === BORDER RADIUS === */
+  --radius-sm: 0.5rem;        /* 8px */
+  --radius-md: 0.75rem;       /* 12px */
+  --radius-lg: 1rem;          /* 16px */
+  --radius-xl: 1.25rem;       /* 20px */
+
+  /* === CONTAINER WIDTH === */
+  --container-max-width: 1440px;
+
+  /* === COMPONENT DIMENSIONS === */
+  --dialog-width: 250px;
+  --dialog-height: 80px;
+  --progress-bar-height: 20px;
+}
+
+
+/* ─── Resets ──────────────────────────────────────────────────────── */
+*, *::before, *::after { /* "*" --> universal selector. It matches every element in the document*/
+  box-sizing: border-box;
+  margin: 0; 
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;              /* for smooth anchor scrolling */
+  -webkit-text-size-adjust: 100%;       /* prevent iOS font size zooming */
+  /* Prevent font size inflation */
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh; /*Most browsers will take "100dvh' if supported, and *fallback* to "100vh" otherwise.*/
+  font-synthesis: none;                 /* prevent fake bold/italics */
+  text-rendering: optimizeLegibility;   /* better kerning/anti-aliasing */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd {
+  margin-block-end: 0; /* Remove default margin in favour of better control in authored CSS */ 
+}
+body, h1, h2, h3, h4, p, button, input, label{
+line-height: 1; 
+}
+h1, h2, h3, h4 {
+  text-wrap: balance; /* Balance text wrapping on headings */
+}
+img, picture, video, canvas, svg {
+  display: block;                       /* removes extra inline space */
+  max-width: 100%;                      /* responsive media */
+  height: auto;
+  object-fit: cover;
+}
+button, input, textarea, select {
+  font: inherit;                      
+  border: none; 
+  padding: 0; 
+}
+button {
+  background-color: transparent; 
+  color: inherit; 
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+
+
+/*---------------------------------Code-------------------------------------*/
+
+body {
+  background-color: var(--clr-bg-main);
+  background-image: url("../images/bg-desktop.png"); 
+  background-position: 0 130%;
+  background-repeat: no-repeat; /*default is repeat*/
+  background-size: contain; /*image scales to fill size of its element perserving aspect ration of the image itself*/
+  font-family: var(--font-family-base);
+}
+
+main{
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+}
+
+.wrapper{
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: end;
+  width: 100%; /*because "main" is a flex container so it prevents its block level elemnts to stretch to fill parent width*/
+}
+
+.wrapper > div{
+  background-color: var(--clr-bg-card);
+}
+
+.left-item{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 40px 120px 40px 40px;
+  border-radius: 0.75rem;
+  border-top-right-radius: 6.25rem;
+}
+.left-item > img{
+  max-width: 135px;
+}
+.icons{
+ display: flex;
+ gap: 1rem;
+}
+.icons div{
+  padding: 0.8rem;
+  background-color: var(--clr-bg-main);
+  border-radius: 0.625rem;
+}
+.icons div:nth-child(3) img{
+  margin-top: 3px;
+}
+ .icons div:nth-child(2) img{
+   margin-top: 2px;
+ }
+
+
+
+.right-item{
+  position: relative;
+  border-radius: 0.75rem;
+  padding: 2.4rem 2.32rem; 
+  width: 540px;
+}
+
+.message-bubble{
+  position: absolute;
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--clr-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  top: -33%;
+  right: 8%;
+  letter-spacing: 1px;
+  
+}
+.message-bubble span{
+  font-size:  2.5rem;
+  color: var(--clr-bg-main);
+   letter-spacing: 0px;
+}
+.triangle-container {
+    position: absolute;
+    top: 32%;
+    right: -12.6%;
+    width: 50%;
+    
+}
+
+.progress-bar{
+  padding: 2px;
+  background-color:  hsla(229, 57%, 11% , 0.55);
+  border-radius:1rem;
+  margin-top: 1rem;
+}
+.progress-gradient{
+  width: 74%;
+  height: 18px;
+  background-image: linear-gradient(to right , var(--clr-gradient-start) , var(--clr-gradient-end));
+  padding: 3px;
+  border-radius: inherit;
+}
+.progress-gradient::after{
+   display: block;
+    content: "";
+    height: 100%;
+    width: 12px;
+    background-color: white;
+    border-radius: 50%;
+    margin-left: auto; /*works only if your element is block element*/
+}
+
+.right-item > p{
+ font-size: 14px ;
+ font-weight: 400 ;
+ color: hsla(243, 100%, 93% , 0.75); 
+}
+.right-item > p span{
+ font-weight: 700 ;
+ color: var(--clr-text-primary); 
+}
+
+.GB0-GB1000{
+ display: flex;
+ justify-content: space-between;
+ font-size: 12px ;
+ font-weight: 700 ;
+ color: var(--clr-text-primary); 
+ margin-top: 0.7rem;
+}
+
+
+
+@media (max-width: 48em) {
+
+  body {
+  background-image: url("../images/bg-mobile.png"); 
+  background-size: cover;
+  background-position: 0 50%;
+}
+
+  .wrapper {
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    padding: 2rem 2rem;
+  }
+
+  .left-item {
+    padding: 2.3rem 2rem;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border-top-right-radius: 5rem;
+    align-items: start;
+  }
+
+  .left-item > img {
+    max-width: 120px;
+  }
+
+
+  .right-item {
+    width: 100%;
+    padding: 2.5rem 1.5rem;
+    padding-top: 2rem;
+    border-radius: var(--radius-md);
+  }
+
+  .message-bubble {
+    top: 80%;
+    right: 50%;
+    transform: translateX(50%);
+    padding: 0.8rem 1.2rem;
+    font-size: var(--fs-label);
+    gap: 0.5rem;
+  }
+
+  .message-bubble span {
+    font-size: 2rem;
+  }
+
+  .triangle-container {
+    display: none;
+  }
+  .right-item > p {
+    font-size: var(--fs-body);
+    text-align: center;
+  }
+
+  .GB0-GB1000 {
+    font-size: var(--fs-label);
+    margin-top: var(--spacing-100);
+  }
+
+  .progress-bar {
+    margin-top: var(--spacing-200);
+  }
+
+  .progress-gradient {
+    height: 16px;
+  }
+}
+
+
+

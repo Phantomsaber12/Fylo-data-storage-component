@@ -1,6 +1,7 @@
-## 📊 Results Summary Component
+## 📊 Fylo data storage component
 
-This is my solution to the [Frontend Mentor](https://www.frontendmentor.io/challenges/3column-preview-card-component-pH92eAR2-) **3-column preview card component** challenge.
+This is my solution to the [Frontend Mentor](https://www.frontendmentor.io/challenges/fylo-data-storage-component-1dZPRbV5n)
+**Fylo data storage component** challenge.
 
 I focused on delivering a **pixel-perfect**, **responsive**, and **accessible** layout with scalable design tokens, efficient font loading, and dynamic color hierarchy.
 
@@ -14,8 +15,8 @@ I focused on delivering a **pixel-perfect**, **responsive**, and **accessible** 
 
 ### 📸 Screenshot
 
-![Desktop-Screenshot](Screenshots/Screenshot%20-Desktop-Version.png)
-![Mobile-Screenshot](Screenshots/Screenshot%20-Mobile-Version.png)
+![Desktop-Screenshot](Screenshots/Screenshot%20-Fylo-Desktop.png)
+![Mobile-Screenshot](Screenshots/Screenshot%20-Fylo-Mobile.png)
 
 ---
 
