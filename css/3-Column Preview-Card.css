@@ -1,0 +1,193 @@
+/* ------------------ Global Variables (doesn't need to use @property) ----------------------------------- */
+:root {
+  /* Primary Colors */
+  --bright-orange: hsl(31, 77%, 52%); /* SEDANS card background */
+  --dark-cyan: hsl(184, 100%, 22%); /* SUVS card background */
+  --very-dark-cyan: hsl(179, 100%, 13%); /* LUXURY card background */
+  
+  /* Neutral Colors */
+  --transparent-white: hsla(0, 0%, 100%, 0.75); /* Card paragraph text color */
+  --very-light-gray: hsl(0, 0%, 95%); /* Button background & button text on hover */
+  --white: hsl(0, 0%, 100%); /* Card heading text color & button text on hover */
+
+  /* Typography */
+  --ff-heading: 'Big Shoulders Display', cursive;
+  --ff-body: 'Lexend Deca', sans-serif;
+  
+  /* Font Sizes */
+  --fs-body-button: 0.9375rem; /* 15px */
+  --fs-heading: 2.5rem; /* 40px */
+
+  /* Font Weights */
+  --fw-heading: 700; /* Bold for headings (Big Shoulders Display) */
+  --fw-body-button: 400; /* Regular for body and button text (Lexend Deca) */
+  
+  /* Spacing & Layout */
+  --container-max-width: 57.5rem; /* 920px */
+  --card-border-radius: 0.5rem; /* 8px */
+  --space-xl: 3rem; /* 48px - Card padding (all sides) */
+  --button-padding: 0.75rem 2rem; /* 12px 32px */
+  --button-border-radius: 1.5625rem; /* 25px */
+
+  /* Icon & Image Spacing */
+  --icon-margin-bottom: 2.1875rem; /* 35px */
+  --heading-margin-bottom: 1.5625rem; /* 25px */
+  --text-margin-bottom: 5rem; /* 80px */
+
+}
+
+
+/* ------------------ Resets ----------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0; 
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;              /* for smooth anchor scrolling */
+  -webkit-text-size-adjust: 100%;       /* prevent iOS font size zooming */
+  -moz-text-size-adjust: none;/* Prevent font size inflation */
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+body {
+  font-synthesis: none;                 /* prevent fake bold/italics */
+  text-rendering: optimizeLegibility;   /* better kerning/anti-aliasing */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body, h1, h2, h3, h4, p{
+  margin-block-end: 0; /* Remove default margin in favour of better control in authored CSS */
+  line-height: 1; 
+}
+h1, h2, h3, h4 {
+  text-wrap: balance;/* Balance text wrapping on headings */ 
+}
+img, picture, video, canvas, svg {
+  display: block;                       /* removes extra inline space */
+  max-width: 100%;                      /* responsive media */
+  height: auto;
+}
+input, button, textarea, select {
+  font: inherit;                        /* inherit typography styles */
+  border: none;
+  padding: 0;
+}
+button {
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+
+/*  -----------------------------------Code  -----------------------------------*/
+html , body{
+background-color: var(--very-light-gray);
+min-height: 100vh;
+min-height: 100dvh; /*browser use it , or it fallback to 100vh*/
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+
+.main-grid{
+  width: var(--container-max-width);
+  display: grid;
+  grid-template-columns: repeat(3 , 1fr);
+
+  
+}
+
+
+.sedans-item , .suvs-item , .luxury-item{
+  padding: var(--space-xl);
+}
+.sedans-item{
+  background-color: var(--bright-orange);
+  color: var(--bright-orange); /*for button text*/
+  border-top-left-radius: var(--card-border-radius);
+  border-bottom-left-radius: var(--card-border-radius);
+}
+.suvs-item{
+  background-color: var(--dark-cyan);
+  color: var(--dark-cyan); /*for button text*/
+}
+.luxury-item{
+  background-color: var(--very-dark-cyan);
+  color: var(--very-dark-cyan); /*for button text*/
+  border-top-right-radius: var(--card-border-radius);
+  border-bottom-right-radius: var(--card-border-radius);
+}
+
+h1{
+  color: var(--white);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heading);
+  font-family: var(--ff-heading);
+  margin-top: var(--icon-margin-bottom);
+}
+p , button{
+  color: var(--transparent-white); /*FOR BUTTON i will override it in the next selector*/
+  font-size: var(--fs-body-button);
+  font-weight: var(--fw-body-button);
+  font-family: var(--ff-body);
+  margin-top: var(--heading-margin-bottom);
+  line-height: 1.67;
+}
+
+button{
+  background-color: var(--very-light-gray); 
+  border-radius: var(--button-border-radius);
+  border: 2px solid var(--very-light-gray); 
+  padding: var(--button-padding);
+  color: inherit; /*It appears later in the stylesheet (same specificity, so cascade wins).
+                      It overrides the earlier color: var(--very-light-gray);.*/
+  margin-top: var(--text-margin-bottom);
+  line-height: initial;
+  transition: all 0.3s ease;
+}
+button:hover{
+ background-color: transparent;
+ color: var(--very-light-gray);
+}
+
+
+
+@media (max-width: 57.5rem){
+ :root{
+      /* Font Sizes - Mobile */
+    --fs-heading: 2rem; /* 32px - Smaller on mobile */
+    
+    /* Spacing & Layout - Mobile */
+    --container-max-width: 327px; /* Full width on mobile */
+    --button-padding: 0.6875rem 1.75rem; /* 11px 28px - Smaller button padding */
+    
+    /* Icon & Image Spacing - Mobile */
+    --text-margin-bottom: 1.5rem; /* 24px - Much smaller gap on mobile */
+    --space-xl: 2.5rem;
+  }
+
+  .main-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .sedans-item , .suvs-item , .luxury-item{
+    padding-right: 3.5rem;
+  }
+  .sedans-item{
+    border-bottom-left-radius: initial;
+    border-top-right-radius: var(--card-border-radius);
+  } 
+   .suvs-item{
+    grid-area: 2/1/3/2;
+   }
+  
+  .luxury-item{
+    border-top-right-radius: initial;
+    border-bottom-left-radius: var(--card-border-radius);
+    grid-area: 3/1/4/2;
+  }
+
+    
+  }
